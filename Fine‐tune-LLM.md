@@ -13,6 +13,7 @@ pip install huggingface_hub
 ## Fine-tuning a specific model using 4-bit quantization.
 
 ```
+source myenv/bin/activate 
 MODEL="openlm-research/open_llama_3b"
 
 python scripts/download.py --repo_id $MODEL
