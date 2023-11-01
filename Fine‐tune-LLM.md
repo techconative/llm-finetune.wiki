@@ -4,6 +4,7 @@ This is needed only the first time
 
 ```
 python -m pip install --upgrade pip
+apt install python3.10-venv # Was needed inside colab container
 python -m venv myenv
 source myenv/bin/activate 
 pip install -r requirements-all.txt
