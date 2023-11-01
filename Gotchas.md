@@ -1,0 +1,3 @@
+- The container created for GCP VM created with [marketplace colab](https://console.cloud.google.com/marketplace/product/colab-marketplace-image-public/colab) seems to be working fine for this. 
+
+- When there is a OOM error on consecutive fine-tuning/inferences, try restarting the container/machine. That would free-up some memory. Of course this won't work when the resource itself not sufficient for the task.
