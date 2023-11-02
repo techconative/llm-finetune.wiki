@@ -20,7 +20,7 @@ MODEL="openlm-research/open_llama_3b"
 python scripts/download.py --repo_id $MODEL
 python scripts/convert_hf_checkpoint.py --checkpoint_dir checkpoints/$MODEL
 
-python scripts/prepare_ui_gen_data.py --csv_path data.csv --destination_path data/csv --checkpoint_dir checkpoints/$MODEL --test_split_fraction 0.1 --seed 42 --mask_inputs false --ignore_index -1
+python scripts/prepare_ui_gen_data.py --csv_path data.csv --destination_path $MODEL/data/csv --checkpoint_dir checkpoints/$MODEL --test_split_fraction 0.1 --seed 42 --mask_inputs false --ignore_index -1
 
-nohup python finetune/lora.py --precision 16-true --quantize bnb.nf4 --checkpoint_dir checkpoints/$MODEL --out_dir output/code-gen-ui --data_dir data/csv &
+nohup python finetune/lora.py --precision 32-true --quantize bnb.nf4 --checkpoint_dir checkpoints/$MODEL --out_dir output/code-gen-ui --data_dir $MODEL/data/csv &
 ```
