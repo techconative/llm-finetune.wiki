@@ -22,5 +22,5 @@ python scripts/convert_hf_checkpoint.py --checkpoint_dir checkpoints/$MODEL
 
 python scripts/prepare_ui_gen_data.py --csv_path data.csv --destination_path $MODEL/data/csv --checkpoint_dir checkpoints/$MODEL --test_split_fraction 0.01 --seed 42 --mask_inputs false --ignore_index -1
 
-nohup python finetune/lora.py --precision 32-true --quantize bnb.nf4 --checkpoint_dir checkpoints/$MODEL --out_dir output/code-gen-ui --data_dir $MODEL/data/csv &
+nohup python finetune/lora.py --precision 32-true --quantize bnb.nf4 --checkpoint_dir checkpoints/$MODEL --out_dir output/$MODEL/code-gen-ui --data_dir $MODEL/data/csv &
 ```
